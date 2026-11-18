@@ -1,5 +1,5 @@
 # lclaude: ローカルの LiteLLM 経由で Claude Code を起動する。
-# Usage: lclaude / lclaude --model gpt-6-astra / lclaude --resume
+# Usage: lclaude / lclaude --model gpt-6.2-astra / lclaude --resume
 # キーは環境変数、ローカル設定、Compose の順で取得し、保存しない。
 # 設定パスは LITELLM_CONFIG_FILE で変更可能（既定: ~/litellm/config.yaml）。
 function lclaude() (
@@ -52,17 +52,17 @@ sys.stdout.write(key)
   export ANTHROPIC_BASE_URL='http://127.0.0.1:4000'
   export ANTHROPIC_AUTH_TOKEN="$litellm_key"
   unset ANTHROPIC_MODEL CLAUDE_CODE_SUBAGENT_MODEL CLAUDE_CODE_SUBAGENT_MODEL_FORCE
-  export ANTHROPIC_DEFAULT_FABLE_MODEL=gpt-6-astra
-  export ANTHROPIC_DEFAULT_FABLE_MODEL_NAME='GPT-6 Astra'
-  export ANTHROPIC_DEFAULT_OPUS_MODEL=gpt-6-astra
-  export ANTHROPIC_DEFAULT_OPUS_MODEL_NAME='GPT-6 Astra'
-  export ANTHROPIC_DEFAULT_SONNET_MODEL=gpt-6.1-sol
-  export ANTHROPIC_DEFAULT_SONNET_MODEL_NAME='GPT-6.1 Sol'
+  export ANTHROPIC_DEFAULT_FABLE_MODEL=gpt-6.2-astra
+  export ANTHROPIC_DEFAULT_FABLE_MODEL_NAME='GPT-6.2 Astra'
+  export ANTHROPIC_DEFAULT_OPUS_MODEL=gpt-6.2-astra
+  export ANTHROPIC_DEFAULT_OPUS_MODEL_NAME='GPT-6.2 Astra'
+  export ANTHROPIC_DEFAULT_SONNET_MODEL=gpt-6.2-sol
+  export ANTHROPIC_DEFAULT_SONNET_MODEL_NAME='GPT-6.2 Sol'
   export ANTHROPIC_DEFAULT_HAIKU_MODEL=gpt-6-luna
   export ANTHROPIC_DEFAULT_HAIKU_MODEL_NAME='GPT-6 Luna'
-  # availableModelsの許可に加え、/modelの選択肢にもTerraを表示する。
-  export ANTHROPIC_CUSTOM_MODEL_OPTION=gpt-6.1-terra
-  export ANTHROPIC_CUSTOM_MODEL_OPTION_NAME='GPT-6.1 Terra'
+  # availableModelsの許可に加え、/modelの選択肢にも旧Solを残す。
+  export ANTHROPIC_CUSTOM_MODEL_OPTION=gpt-6.1-sol
+  export ANTHROPIC_CUSTOM_MODEL_OPTION_NAME='GPT-6.1 Sol'
   # 未知のモデルの200K制限を補正。全モデル・サブエージェントに適用する。
   # 既定は1M。自動要約は95%で開始し、応答などに余裕を残す。
   # 必要なら LCLAUDE_CONTEXT_TOKENS=500000 lclaude のように起動する。
@@ -80,8 +80,8 @@ sys.stdout.write(key)
   export CLAUDE_CODE_AUTO_COMPACT_WINDOW=$(( context_tokens * 95 / 100 ))
   # autoモードはClaude Code側からSolへ安全判定を依頼する。
   export CLAUDE_CODE_AUTO_MODE_SERVER=0
-  export CLAUDE_CODE_AUTO_MODE_MODEL=gpt-6.1-sol
+  export CLAUDE_CODE_AUTO_MODE_MODEL=gpt-6.2-sol
   command claude --settings \
-    '{"model":"gpt-6.1-sol","availableModels":["gpt-6.1-sol","gpt-6-astra","gpt-6.1-terra","gpt-6-luna","openai"],"remoteControlAtStartup":false}' \
+    '{"model":"gpt-6.2-sol","availableModels":["gpt-6.2-sol","gpt-6.2-astra","gpt-6.1-sol","gpt-6-luna","openai"],"remoteControlAtStartup":false}' \
     "$@"
 )
