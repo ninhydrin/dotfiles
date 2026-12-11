@@ -24,9 +24,12 @@ alias x="exit"
 ## 完全に削除。
 alias rr="command rm -rf"
 ## ファイル操作を確認する。
-alias rm="rm -i"
-alias cp="cp -i"
-alias mv="mv -i"
+## Claude Code のシェル（CLAUDECODE=1）では付けない。確認の質問に答えられず止まるため
+if [[ -z "$CLAUDECODE" ]]; then
+  alias rm="rm -i"
+  alias cp="cp -i"
+  alias mv="mv -i"
+fi
 
 ## pushd/popdのショートカット。
 alias pd="pushd"
